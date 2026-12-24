@@ -105,6 +105,9 @@ def find_versions(docs: list[Document]) -> list[Finding]:
     ]
 
 
+_URL = re.compile(r"(?:https?://|www\.)\S+")
+
+
 def _codes(text: str) -> set[str]:
     return {c.lower() for c in _CODE.findall(text)}
 
@@ -119,7 +122,7 @@ def find_conflicts(docs: list[Document], similarity: float = 0.6) -> list[Findin
     """Sentences that say nearly the same thing with different numbers. Candidates, not verdicts."""
     sents = []
     for d in docs:
-        for s in re.split(r"(?<=[.!?])\s+|\n+", d.text):
+        for s in re.split(r"(?<=[.!?])\s+|\n+", _URL.sub(" ", d.text)):  # numbers in links mean nothing
             s = s.strip(" -*|#")
             nums = tuple(sorted(_NUM.findall(_CODE.sub(" ", s))))
             if not nums or _DATE_LINE.search(s):

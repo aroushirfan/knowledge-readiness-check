@@ -66,6 +66,13 @@ def test_same_numbers_do_not_conflict():
     assert health.find_conflicts([a, b]) == []
 
 
+def test_numbers_inside_links_do_not_conflict():
+    """Found on the thesis articles, where six pairs of comment links were reported."""
+    a = doc("a.md", "One\nComments URL: https://news.example.com/item?id=49996542")
+    b = doc("b.md", "Two\nComments URL: https://news.example.com/item?id=50021253")
+    assert health.find_conflicts([a, b]) == []
+
+
 def test_duplicates_keep_the_plainest_name_first():
     a, b = doc("terms-copy.md", FILLER), doc("terms.md", FILLER.upper())
     f = health.find_duplicates([a, b])
