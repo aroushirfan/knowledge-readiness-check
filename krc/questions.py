@@ -58,8 +58,8 @@ def problems(questions: list[Question], corpus: Corpus) -> list[tuple[str, str]]
             out.append((q.id, f"Source not in the folder: {', '.join(missing)}"))
         elif q.sources and q.answer:
             have = set(words(" ".join(docs[s].text for s in q.sources)))
-            want = words(q.answer)
-            if want and sum(w in have for w in want) / len(want) < 0.5:
+            wordings = [w for w in (words(a) for a in [q.answer, *q.accept]) if w]
+            if all(sum(w in have for w in ws) / len(ws) < 0.5 for ws in wordings):
                 out.append((q.id, "Most words of the answer do not appear in the source, check it by hand"))
         if not q.answer:
             out.append((q.id, "No reference answer"))

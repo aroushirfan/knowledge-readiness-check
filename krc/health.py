@@ -45,6 +45,8 @@ def find_duplicates(docs: list[Document], threshold: float = 0.8) -> list[Findin
     groups: dict[str, list[Document]] = defaultdict(list)
     for d in usable:
         groups[hashlib.sha256(_norm(d.text).encode()).hexdigest()].append(d)
+    for g in groups.values():  # the plainest name first, so "x.md" is kept over "x-copy.md"
+        g.sort(key=lambda d: (len(d.id), d.id))
     out = [Finding("duplicate", [d.id for d in g], "Same text") for g in groups.values() if len(g) > 1]
 
     reps = [g[0] for g in groups.values()]
