@@ -13,7 +13,7 @@ main{max-width:860px;margin:0 auto;padding:40px 20px 64px}h1{font-size:28px;line
 .advice b{font-size:21px;line-height:1.3;display:block;margin-bottom:6px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .tiles div{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--ink2)}
 .tiles strong{display:block;font-size:26px;line-height:1.25;color:var(--ink)}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--grid);vertical-align:top;overflow-wrap:anywhere}th{color:var(--ink2);font-weight:600}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--grid);vertical-align:top;overflow-wrap:break-word}th{color:var(--ink2);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}ul{padding-left:20px}li{margin:4px 0}svg{width:100%;height:auto;display:block}
 svg text{fill:var(--ink2);font:13px system-ui,"Segoe UI",sans-serif}svg .lab{fill:var(--ink);font-weight:600}.hit{fill:transparent}.hit:hover{fill:var(--grid);fill-opacity:.5}
 .key{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}.key i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
