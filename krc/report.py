@@ -134,9 +134,9 @@ def render(r: dict) -> str:
 
     P.append("<h2>What happens as the documents grow?</h2>")
     P.append(f'<div class="card">{growth_chart(r["growth"])}</div>')
-    P.append(_table(["Documents", "Tokens", f"Source found in top {k}", "Search-based, expected correct", "Full-context, expected correct", "Basis"],
+    P.append(_table(["Documents", "Tokens", f"Source found in top {k}", "Search-based correct", "Full-context correct", "Basis"],
                     [(p.docs, f"{p.tokens:,}", pct(p.hit), pct(p.rag), pct(p.full_context), "projected" if p.extrapolated else "search measured") for p in r["growth"]], (0, 1, 2, 3, 4)))
-    P.append(f'<p class="note">This is an estimate for a {fit.limit:,} token limit, not a promise. Search quality up to today was measured on this folder. Larger sizes continue the trend. '
+    P.append(f'<p class="note">This is an estimate for a {fit.limit:,} token limit, not a promise. Search quality up to today was measured on this folder. Larger sizes continue the trend. The curve assumes average document order, so its value for today can differ from the tested answers. '
              f'The step from "source found" to "answer correct" uses {e(r["rates_label"])}.</p>')
 
     P.append("<h2>What this check cannot tell you</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in a.cautions))
